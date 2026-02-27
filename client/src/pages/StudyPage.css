@@ -1,0 +1,35 @@
+.study-page { max-width: 760px; margin: 0 auto; }
+.study-center { display: flex; justify-content: center; align-items: center; min-height: 60vh; }
+
+.study-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; }
+.progress-indicator { font-size: 0.875rem; color: var(--text2); font-weight: 600; }
+
+.progress-bar-track { height: 4px; background: var(--border); border-radius: 2px; margin-bottom: 2rem; }
+.progress-bar-fill { height: 100%; background: var(--primary); border-radius: 2px; transition: width 0.4s ease; }
+
+.study-main { display: flex; flex-direction: column; gap: 2rem; align-items: center; }
+.study-controls { width: 100%; display: flex; justify-content: center; }
+
+.btn-lg { padding: 0.85rem 2.5rem; font-size: 1rem; }
+
+.study-error { background: rgba(239,68,68,0.1); border: 1px solid rgba(239,68,68,0.3); color: #f87171; padding: 0.6rem 0.75rem; border-radius: var(--radius); font-size: 0.875rem; margin-bottom: 1rem; }
+
+.summary-card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 3rem 2.5rem;
+  text-align: center;
+  max-width: 420px;
+  width: 100%;
+}
+.summary-icon { font-size: 3rem; margin-bottom: 1rem; }
+.summary-card h2 { font-size: 1.5rem; font-weight: 700; margin-bottom: 0.5rem; }
+.summary-sub { color: var(--text2); margin-bottom: 1.5rem; }
+.summary-stats { display: flex; gap: 2rem; justify-content: center; margin-bottom: 2rem; }
+.summary-stat { text-align: center; }
+.s-num { font-size: 2rem; font-weight: 700; }
+.s-correct { color: var(--success); }
+.s-wrong { color: var(--danger); }
+.s-label { font-size: 0.75rem; color: var(--text2); margin-top: 0.25rem; }
+.summary-actions { display: flex; gap: 0.75rem; justify-content: center; }

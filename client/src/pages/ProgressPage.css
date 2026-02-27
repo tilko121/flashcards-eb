@@ -1,0 +1,32 @@
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+.stat-card { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.25rem; text-align: center; }
+.stat-num { font-size: 2rem; font-weight: 700; color: var(--primary); }
+.stat-label { font-size: 0.8rem; color: var(--text2); margin-top: 0.25rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.05em; }
+
+.section-title { font-size: 1.1rem; font-weight: 600; margin-bottom: 0.75rem; margin-top: 1.5rem; }
+
+.streak-row { display: flex; gap: 1rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
+.streak-card { display: flex; align-items: center; gap: 0.75rem; background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem 1.5rem; }
+.streak-icon { font-size: 2rem; }
+.streak-num { font-size: 1.75rem; font-weight: 700; color: var(--primary); }
+.streak-label { font-size: 0.75rem; color: var(--text2); text-transform: uppercase; letter-spacing: 0.05em; font-weight: 500; }
+
+.due-list { display: flex; flex-direction: column; gap: 0.5rem; }
+
+.due-item {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.75rem 1rem;
+  display: flex; align-items: center; gap: 1rem;
+  font-size: 0.875rem;
+}
+.due-deck { color: var(--primary); font-weight: 600; white-space: nowrap; flex-shrink: 0; min-width: 100px; }
+.due-front { flex: 1; color: var(--text2); }
+.due-date { color: var(--text2); white-space: nowrap; flex-shrink: 0; }
+.due-more { text-align: center; color: var(--text2); font-size: 0.85rem; padding: 0.5rem; }

@@ -1,0 +1,18 @@
+.rating-bar { text-align: center; }
+.rating-prompt { color: var(--text2); font-size: 0.875rem; margin-bottom: 0.75rem; }
+.rating-buttons { display: flex; gap: 0.5rem; justify-content: center; flex-wrap: wrap; }
+
+.rating-btn {
+  display: flex; flex-direction: column; align-items: center;
+  padding: 0.6rem 0.8rem;
+  border: 2px solid var(--btn-color);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--btn-color);
+  min-width: 60px;
+  transition: all 0.15s;
+}
+.rating-btn:hover { background: color-mix(in srgb, var(--btn-color) 15%, transparent); }
+
+.rating-num { font-size: 1.3rem; font-weight: 700; line-height: 1; }
+.rating-label { font-size: 0.7rem; font-weight: 600; margin-top: 0.15rem; }

@@ -1,0 +1,38 @@
+.table-wrapper { overflow-x: auto; }
+
+.user-table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
+.user-table th {
+  text-align: left; padding: 0.75rem 1rem;
+  border-bottom: 2px solid var(--border);
+  color: var(--text2); font-weight: 600;
+  white-space: nowrap;
+}
+.user-table td { padding: 0.75rem 1rem; border-bottom: 1px solid var(--border); }
+.user-table tr:last-child td { border-bottom: none; }
+.user-table tr:hover td { background: var(--bg3); }
+.row-self td { background: rgba(108,99,255,0.05); }
+
+.td-id { color: var(--text2); }
+.td-username { font-weight: 600; }
+.td-email { color: var(--text2); }
+.td-date { color: var(--text2); white-space: nowrap; }
+
+.role-select {
+  background: var(--bg3); border: 1px solid var(--border);
+  border-radius: 6px; padding: 0.3rem 0.5rem;
+  color: var(--text); font-size: 0.85rem;
+}
+
+.btn-delete {
+  background: transparent; border: 1px solid var(--danger);
+  color: var(--danger); border-radius: 6px;
+  padding: 0.3rem 0.6rem; font-size: 0.8rem;
+  transition: all 0.15s;
+}
+.btn-delete:hover:not(:disabled) { background: rgba(239,68,68,0.1); }
+.btn-delete:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.role-badge { font-size: 0.75rem; padding: 0.2rem 0.5rem; border-radius: 20px; font-weight: 600; text-transform: uppercase; }
+.role-admin { background: rgba(239,68,68,0.2); color: #f87171; }
+.role-moderator { background: rgba(245,158,11,0.2); color: #fbbf24; }
+.role-user { background: rgba(108,99,255,0.2); color: #a78bfa; }
