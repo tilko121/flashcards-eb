@@ -1,18 +1,60 @@
-.rating-bar { text-align: center; }
-.rating-prompt { color: var(--text2); font-size: 0.875rem; margin-bottom: 0.75rem; }
-.rating-buttons { display: flex; gap: 0.5rem; justify-content: center; flex-wrap: wrap; }
+.rating-bar { text-align: center; width: 100%; }
+
+.rating-buttons {
+  display: flex;
+  gap: 0.6rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
 
 .rating-btn {
-  display: flex; flex-direction: column; align-items: center;
-  padding: 0.6rem 0.8rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.65rem 1.1rem;
   border: 2px solid var(--btn-color);
   border-radius: var(--radius);
   background: transparent;
   color: var(--btn-color);
-  min-width: 60px;
-  transition: all 0.15s;
+  min-width: 76px;
+  gap: 0.15rem;
+  transition: background 0.12s, transform 0.1s;
+  position: relative;
 }
-.rating-btn:hover { background: color-mix(in srgb, var(--btn-color) 15%, transparent); }
+.rating-btn:hover {
+  background: color-mix(in srgb, var(--btn-color) 15%, transparent);
+  transform: translateY(-1px);
+}
+.rating-btn:active { transform: translateY(0); }
 
-.rating-num { font-size: 1.3rem; font-weight: 700; line-height: 1; }
-.rating-label { font-size: 0.7rem; font-weight: 600; margin-top: 0.15rem; }
+.rating-label {
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.rating-interval {
+  font-size: 0.72rem;
+  opacity: 0.8;
+  font-weight: 500;
+}
+
+.rating-key {
+  position: absolute;
+  top: 0.25rem;
+  right: 0.35rem;
+  font-size: 0.6rem;
+  opacity: 0.45;
+  font-weight: 600;
+}
+
+/* ── Tablet ── */
+@media (max-width: 1024px) {
+  .rating-key { display: none; }
+  .rating-btn { min-width: 72px; }
+}
+
+/* ── Mobile ── */
+@media (max-width: 600px) {
+  .rating-btn { min-width: 68px; padding: 0.75rem 0.75rem; }
+}

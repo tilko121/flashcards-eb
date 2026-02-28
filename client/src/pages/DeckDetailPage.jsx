@@ -3,9 +3,11 @@ import { useParams, useNavigate, Link } from 'react-router-dom';
 import { decksApi } from '../api/decks.api.js';
 import { useAuthStore } from '../store/auth.store.js';
 import { DeckForm } from '../components/decks/DeckForm.jsx';
+import { DeckSettingsModal } from '../components/decks/DeckSettingsModal.jsx';
 import { CardForm } from '../components/cards/CardForm.jsx';
 import { ImportModal } from '../components/import-export/ImportModal.jsx';
 import { Spinner } from '../components/ui/Spinner.jsx';
+import { ImageViewer } from '../components/ui/ImageViewer.jsx';
 import './DeckDetailPage.css';
 
 const CARD_PAGE_SIZE = 50;
@@ -20,6 +22,7 @@ export function DeckDetailPage() {
   const [cardPage, setCardPage] = useState(1);
   const [loading, setLoading] = useState(true);
   const [modal, setModal] = useState(null);
+  const [viewImage, setViewImage] = useState(null);
   const [notification, setNotification] = useState('');
   const imageInputRef = useRef(null);
   const [uploadingFor, setUploadingFor] = useState(null);
@@ -131,6 +134,7 @@ export function DeckDetailPage() {
           {isMod && (
             <>
               <button className="btn btn-ghost btn-sm" onClick={() => setModal('editDeck')}>Edit</button>
+              <button className="btn btn-ghost btn-sm" onClick={() => setModal('settings')}>⚙ Settings</button>
               <button className="btn btn-ghost btn-sm" onClick={() => setModal('addCard')}>+ Card</button>
               <button className="btn btn-ghost btn-sm" onClick={() => setModal('import')}>Import</button>
               <button className="btn btn-ghost btn-sm" onClick={handleClone}>Clone</button>
@@ -173,7 +177,12 @@ export function DeckDetailPage() {
                 </div>
                 {card.image_url && (
                   <div className="card-image-wrap">
-                    <img src={card.image_url} alt="card illustration" className="card-image" />
+                    <img
+                      src={card.image_url}
+                      alt="card illustration"
+                      className="card-image card-image-clickable"
+                      onClick={() => setViewImage(card.image_url)}
+                    />
                   </div>
                 )}
                 {card.hint && <div className="card-hint">💡 {card.hint}</div>}
@@ -215,6 +224,13 @@ export function DeckDetailPage() {
           onClose={() => setModal(null)}
         />
       )}
+      {modal === 'settings' && (
+        <DeckSettingsModal
+          deck={deck}
+          onSave={(data) => decksApi.updateSettings(deckId, data).then((d) => setDeck(d))}
+          onClose={() => setModal(null)}
+        />
+      )}
       {modal === 'addCard' && (
         <CardForm
           onSave={async (data) => {
@@ -245,6 +261,8 @@ export function DeckDetailPage() {
           onClose={() => setModal(null)}
         />
       )}
+
+      {viewImage && <ImageViewer src={viewImage} onClose={() => setViewImage(null)} />}
     </div>
   );
 }

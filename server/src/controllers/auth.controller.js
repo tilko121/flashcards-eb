@@ -61,3 +61,19 @@ export function me(req, res, next) {
     next(err);
   }
 }
+
+export function changePassword(req, res, next) {
+  try {
+    const { currentPassword, newPassword } = req.body;
+    if (!currentPassword || !newPassword) {
+      return res.status(400).json({ error: 'currentPassword and newPassword are required' });
+    }
+    if (newPassword.length < 8) {
+      return res.status(400).json({ error: 'New password must be at least 8 characters' });
+    }
+    authService.changeOwnPassword(req.user.id, currentPassword, newPassword);
+    res.status(204).end();
+  } catch (err) {
+    next(err);
+  }
+}

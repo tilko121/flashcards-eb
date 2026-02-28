@@ -13,14 +13,24 @@ CREATE TABLE IF NOT EXISTS users (
 );
 
 CREATE TABLE IF NOT EXISTS decks (
-  id          INTEGER PRIMARY KEY AUTOINCREMENT,
-  title       TEXT NOT NULL,
-  description TEXT NOT NULL DEFAULT '',
-  tags        TEXT NOT NULL DEFAULT '[]',
-  is_public   INTEGER NOT NULL DEFAULT 1 CHECK (is_public IN (0,1)),
-  created_by  INTEGER REFERENCES users(id) ON DELETE SET NULL,
-  created_at  TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ','now')),
-  updated_at  TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ','now'))
+  id                INTEGER PRIMARY KEY AUTOINCREMENT,
+  title             TEXT    NOT NULL,
+  description       TEXT    NOT NULL DEFAULT '',
+  tags              TEXT    NOT NULL DEFAULT '[]',
+  is_public         INTEGER NOT NULL DEFAULT 1 CHECK (is_public IN (0,1)),
+  created_by        INTEGER REFERENCES users(id) ON DELETE SET NULL,
+  created_at        TEXT    NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ','now')),
+  updated_at        TEXT    NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ','now')),
+  -- Study interval settings (NULL = use SM-2 default)
+  again_days        INTEGER NOT NULL DEFAULT 1,
+  again_unit        TEXT    NOT NULL DEFAULT 'days',
+  hard_days         INTEGER,
+  hard_unit         TEXT    NOT NULL DEFAULT 'days',
+  good_days         INTEGER,
+  good_unit         TEXT    NOT NULL DEFAULT 'days',
+  easy_days         INTEGER,
+  easy_unit         TEXT    NOT NULL DEFAULT 'days',
+  max_interval_days INTEGER NOT NULL DEFAULT 365
 );
 
 CREATE INDEX IF NOT EXISTS idx_decks_created_by ON decks(created_by);

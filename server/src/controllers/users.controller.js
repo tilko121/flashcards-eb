@@ -58,6 +58,22 @@ export function updateRole(req, res, next) {
   }
 }
 
+export function resetUserPassword(req, res, next) {
+  try {
+    const { password } = req.body;
+    if (!password) {
+      return next(new AppError('password is required', 400));
+    }
+    if (password.length < 8) {
+      return next(new AppError('Password must be at least 8 characters', 400));
+    }
+    authService.resetPassword(Number(req.params.id), password);
+    res.status(204).end();
+  } catch (err) {
+    next(err);
+  }
+}
+
 export function deleteUser(req, res, next) {
   try {
     const targetId = Number(req.params.id);

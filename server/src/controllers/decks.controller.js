@@ -48,6 +48,17 @@ export function deleteDeck(req, res, next) {
   }
 }
 
+export function updateDeckSettings(req, res, next) {
+  try {
+    const { again_days, again_unit, hard_days, hard_unit, good_days, good_unit, easy_days, easy_unit, max_interval_days } = req.body;
+    res.json(deckService.updateDeckSettings(Number(req.params.id), {
+      again_days, again_unit, hard_days, hard_unit, good_days, good_unit, easy_days, easy_unit, max_interval_days,
+    }));
+  } catch (err) {
+    next(err);
+  }
+}
+
 export function cloneDeck(req, res, next) {
   try {
     const deck = deckService.cloneDeck(Number(req.params.id), req.user.id);

@@ -11,6 +11,7 @@ export const decksApi = {
   update: (id, data) => api.put(`/decks/${id}`, data).then((r) => r.data),
   delete: (id) => api.delete(`/decks/${id}`),
   clone: (id) => api.post(`/decks/${id}/clone`).then((r) => r.data),
+  updateSettings: (id, data) => api.patch(`/decks/${id}/settings`, data).then((r) => r.data),
 
   listCards: (deckId, { page = 1, limit = 50 } = {}) =>
     api.get(`/decks/${deckId}/cards?page=${page}&limit=${limit}`).then((r) => r.data),

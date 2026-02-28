@@ -7,6 +7,7 @@ import { DeckDetailPage } from './pages/DeckDetailPage.jsx';
 import { StudyPage } from './pages/StudyPage.jsx';
 import { ProgressPage } from './pages/ProgressPage.jsx';
 import { AdminPage } from './pages/AdminPage.jsx';
+import { AccountPage } from './pages/AccountPage.jsx';
 
 export default function App() {
   return (
@@ -23,6 +24,7 @@ export default function App() {
             <Route path="/decks/:deckId" element={<DeckDetailPage />} />
             <Route path="/decks/:deckId/study" element={<StudyPage />} />
             <Route path="/progress" element={<ProgressPage />} />
+            <Route path="/account" element={<AccountPage />} />
           </Route>
         </Route>
 

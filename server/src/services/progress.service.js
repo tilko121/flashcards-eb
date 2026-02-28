@@ -36,8 +36,24 @@ export function submitReview(userId, cardId, quality) {
   if (quality < 0 || quality > 5) throw new AppError('Quality must be 0–5', 400);
 
   const db = getDb();
-  const card = db.prepare('SELECT id FROM cards WHERE id = ?').get(cardId);
+  const card = db.prepare('SELECT id, deck_id FROM cards WHERE id = ?').get(cardId);
   if (!card) throw new AppError('Card not found', 404);
+
+  // Fetch deck study settings to pass to SM-2
+  const deck = db.prepare(
+    'SELECT again_days, again_unit, hard_days, hard_unit, good_days, good_unit, easy_days, easy_unit, max_interval_days FROM decks WHERE id = ?'
+  ).get(card.deck_id);
+  const settings = {
+    again_days:        deck?.again_days        ?? 1,
+    again_unit:        deck?.again_unit        ?? 'days',
+    hard_days:         deck?.hard_days         ?? null,
+    hard_unit:         deck?.hard_unit         ?? 'days',
+    good_days:         deck?.good_days         ?? null,
+    good_unit:         deck?.good_unit         ?? 'days',
+    easy_days:         deck?.easy_days         ?? null,
+    easy_unit:         deck?.easy_unit         ?? 'days',
+    max_interval_days: deck?.max_interval_days ?? 365,
+  };
 
   const existing = db.prepare(
     'SELECT * FROM user_progress WHERE user_id = ? AND card_id = ?'
@@ -50,7 +66,8 @@ export function submitReview(userId, cardId, quality) {
       easeFactor: current.ease_factor,
       intervalDays: current.interval_days,
     },
-    quality
+    quality,
+    settings
   );
 
   if (existing) {

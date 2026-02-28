@@ -14,7 +14,8 @@ decksRouter.get('/:id',     authenticate, decks.getDeck);
 decksRouter.post('/',       authenticate, requireRole('moderator'), decks.createDeck);
 decksRouter.put('/:id',     authenticate, requireRole('moderator'), decks.updateDeck);
 decksRouter.delete('/:id',  authenticate, requireRole('moderator'), decks.deleteDeck);
-decksRouter.post('/:id/clone', authenticate, requireRole('moderator'), decks.cloneDeck);
+decksRouter.post('/:id/clone',    authenticate, requireRole('moderator'), decks.cloneDeck);
+decksRouter.patch('/:id/settings', authenticate, requireRole('moderator'), decks.updateDeckSettings);
 
 // Cards (nested under deck)
 decksRouter.get('/:deckId/cards',           authenticate, cards.listCards);

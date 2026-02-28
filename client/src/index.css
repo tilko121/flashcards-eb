@@ -1,19 +1,49 @@
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
+/* ── Layout tweaks ──────────────────────────────────────────────────────── */
 :root {
-  --bg: #0f1117;
-  --bg2: #1a1d27;
-  --bg3: #22263a;
-  --border: #2e3354;
-  --text: #e8eaf6;
-  --text2: #9399b2;
-  --primary: #6c63ff;
-  --primary-hover: #574fd6;
-  --success: #22c55e;
-  --warning: #f59e0b;
-  --danger: #ef4444;
+  /* Extra bottom padding added to the sidebar footer.
+     Increase if your browser's UI (e.g. Safari toolbar) covers the sidebar footer.
+     Example: --ui-bottom-offset: 80px; */
+  --ui-bottom-offset: 0px;
+}
+
+/* ── Dark theme (default) ───────────────────────────────────────────────── */
+:root,
+[data-theme="dark"] {
+  --bg:            #1B1B1B;
+  --bg2:           #242424;
+  --bg3:           #2E2E2E;
+  --border:        #3D3D3D;
+  --text:          #DEDBD2;
+  --text2:         #9A9589;
+  --primary:       #A3B18A;
+  --primary-hover: #8A9A74;
+  --primary-fg:    #1B1B1B;   /* text/icons on a --primary background */
+  --success:       #22c55e;
+  --warning:       #f59e0b;
+  --danger:        #ef4444;
+  --danger-text:   #f87171;   /* text in error states on dark bg */
   --radius: 10px;
-  --shadow: 0 4px 24px rgba(0,0,0,0.4);
+  --shadow: 0 4px 24px rgba(0,0,0,0.5);
+}
+
+/* ── Light theme ────────────────────────────────────────────────────────── */
+[data-theme="light"] {
+  --bg:            #FCF8F3;
+  --bg2:           #F5EFE6;
+  --bg3:           #EDE5D8;
+  --border:        #D5C9B8;
+  --text:          #3C2F2F;
+  --text2:         #7A6A60;
+  --primary:       #588157;
+  --primary-hover: #456644;
+  --primary-fg:    #FFFFFF;
+  --success:       #2d7a47;
+  --warning:       #b45309;
+  --danger:        #c62828;
+  --danger-text:   #b91c1c;
+  --shadow: 0 4px 24px rgba(60,47,47,0.12);
 }
 
 body {

@@ -13,7 +13,8 @@ const loginLimiter = rateLimit({
 
 export const authRouter = Router();
 
-authRouter.post('/login',   loginLimiter, ctrl.login);
-authRouter.post('/refresh', ctrl.refreshToken);
-authRouter.post('/logout',  ctrl.logout);
-authRouter.get('/me',       authenticate, ctrl.me);
+authRouter.post('/login',      loginLimiter, ctrl.login);
+authRouter.post('/refresh',    ctrl.refreshToken);
+authRouter.post('/logout',     ctrl.logout);
+authRouter.get('/me',          authenticate, ctrl.me);
+authRouter.patch('/password',  authenticate, ctrl.changePassword);

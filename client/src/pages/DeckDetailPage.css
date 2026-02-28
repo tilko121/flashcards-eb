@@ -48,6 +48,22 @@
 
 .card-image-wrap { margin-top: 0.25rem; }
 .card-image { max-height: 180px; max-width: 100%; border-radius: 6px; object-fit: contain; }
+.card-image-clickable { cursor: zoom-in; transition: opacity 0.15s; }
+.card-image-clickable:hover { opacity: 0.85; }
 
 .pagination { display: flex; align-items: center; justify-content: center; gap: 1rem; margin-top: 1.5rem; }
 .pagination-info { font-size: 0.85rem; color: var(--text2); }
+
+/* ── Tablet ── */
+@media (max-width: 1024px) {
+  .header-actions { flex-wrap: wrap; }
+}
+
+/* ── Mobile ── */
+@media (max-width: 600px) {
+  .card-sides { flex-direction: column; gap: 0.5rem; }
+  .card-divider { display: none; }
+  .card-item { padding: 0.875rem 1rem; }
+  .header-actions { width: 100%; }
+  .notification { top: auto; bottom: 1rem; right: 1rem; left: 1rem; text-align: center; }
+}

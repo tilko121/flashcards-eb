@@ -11,4 +11,5 @@ usersRouter.get('/', ctrl.listUsers);
 usersRouter.post('/', ctrl.createUser);
 usersRouter.get('/:id', ctrl.getUser);
 usersRouter.patch('/:id/role', ctrl.updateRole);
+usersRouter.patch('/:id/password', ctrl.resetUserPassword);
 usersRouter.delete('/:id', ctrl.deleteUser);

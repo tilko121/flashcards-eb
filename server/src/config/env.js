@@ -1,4 +1,9 @@
-import 'dotenv/config';
+import { config } from 'dotenv';
+import { fileURLToPath } from 'url';
+import { dirname, join } from 'path';
+
+const __dirname = dirname(fileURLToPath(import.meta.url));
+config({ path: join(__dirname, '../../.env') });
 
 const required = ['JWT_SECRET'];
 for (const key of required) {
@@ -14,7 +19,7 @@ export const env = {
   jwtExpiresIn: process.env.JWT_EXPIRES_IN ?? '15m',
   refreshTokenExpiryDays: parseInt(process.env.REFRESH_TOKEN_EXPIRY_DAYS ?? '30', 10),
   bcryptRounds: parseInt(process.env.BCRYPT_ROUNDS ?? '12', 10),
-  corsOrigin: process.env.CORS_ORIGIN ?? 'http://localhost:5173',
+  corsOrigin: process.env.CORS_ORIGIN ?? (process.env.NODE_ENV === 'production' ? false : 'http://localhost:5173'),
   adminSeedPassword: process.env.ADMIN_SEED_PASSWORD ?? 'ChangeMe123!',
   uploadsDir: process.env.UPLOADS_DIR ?? 'uploads',
 };

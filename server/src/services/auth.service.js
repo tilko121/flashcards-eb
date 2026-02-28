@@ -120,3 +120,26 @@ export function deleteUser(id) {
   const result = db.prepare('DELETE FROM users WHERE id = ?').run(id);
   if (result.changes === 0) throw new AppError('User not found', 404);
 }
+
+export function changeOwnPassword(id, currentPassword, newPassword) {
+  const db = getDb();
+  const user = db.prepare('SELECT * FROM users WHERE id = ?').get(id);
+  if (!user) throw new AppError('User not found', 404);
+  if (!bcrypt.compareSync(currentPassword, user.password_hash)) {
+    throw new AppError('Current password is incorrect', 401);
+  }
+  const hash = bcrypt.hashSync(newPassword, env.bcryptRounds);
+  db.prepare(
+    "UPDATE users SET password_hash = ?, updated_at = strftime('%Y-%m-%dT%H:%M:%SZ','now') WHERE id = ?"
+  ).run(hash, id);
+}
+
+export function resetPassword(id, newPassword) {
+  const db = getDb();
+  const user = db.prepare('SELECT id FROM users WHERE id = ?').get(id);
+  if (!user) throw new AppError('User not found', 404);
+  const hash = bcrypt.hashSync(newPassword, env.bcryptRounds);
+  db.prepare(
+    "UPDATE users SET password_hash = ?, updated_at = strftime('%Y-%m-%dT%H:%M:%SZ','now') WHERE id = ?"
+  ).run(hash, id);
+}

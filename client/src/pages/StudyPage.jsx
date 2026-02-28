@@ -8,9 +8,30 @@ import './StudyPage.css';
 
 export function StudyPage() {
   const { deckId } = useParams();
-  const { phase, currentCard, cards, index, flipped, stats, error, startSession, flip, submitRating } = useStudy(deckId);
+  const { phase, currentCard, queue, flipped, stats, sessionTotal, settings, error, startSession, flip, submitRating } = useStudy(deckId);
 
+  // Start session on mount
   useEffect(() => { startSession(); }, []);
+
+  // Keyboard shortcuts
+  useEffect(() => {
+    function handleKey(e) {
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+      if (phase === 'reviewing' && (e.code === 'Space' || e.code === 'Enter')) {
+        e.preventDefault();
+        flip();
+      }
+      if (phase === 'answered') {
+        if (e.code === 'Digit1') submitRating(1); // Again
+        if (e.code === 'Digit2') submitRating(3); // Hard
+        if (e.code === 'Digit3') { e.preventDefault(); submitRating(4); } // Good
+        if (e.code === 'Digit4') submitRating(5); // Easy
+        if (e.code === 'Space' || e.code === 'Enter') { e.preventDefault(); submitRating(4); } // Good
+      }
+    }
+    document.addEventListener('keydown', handleKey);
+    return () => document.removeEventListener('keydown', handleKey);
+  }, [phase, flip, submitRating]);
 
   if (phase === 'idle') return (
     <div className="study-center">
@@ -22,41 +43,57 @@ export function StudyPage() {
     <div className="study-center"><Spinner size="lg" /></div>
   );
 
-  if (phase === 'done') return (
-    <div className="study-center">
-      <div className="summary-card">
-        <div className="summary-icon">🎉</div>
-        <h2>Session Complete!</h2>
-        <p className="summary-sub">You reviewed {stats.total} card{stats.total !== 1 ? 's' : ''}.</p>
-        <div className="summary-stats">
-          <div className="summary-stat">
-            <div className="s-num s-correct">{stats.correct}</div>
-            <div className="s-label">Correct (≥3)</div>
+  if (phase === 'done') {
+    const noDue = sessionTotal === 0;
+    return (
+      <div className="study-center">
+        <div className="summary-card">
+          <div className="summary-icon">{noDue ? '✅' : '🎉'}</div>
+          <h2>{noDue ? 'All caught up!' : 'Session Complete!'}</h2>
+          <p className="summary-sub">
+            {noDue
+              ? 'No cards are due right now. Come back later.'
+              : `You reviewed ${stats.total} card${stats.total !== 1 ? 's' : ''}.`}
+          </p>
+          {!noDue && (
+            <div className="summary-stats">
+              <div className="summary-stat">
+                <div className="s-num s-correct">{stats.correct}</div>
+                <div className="s-label">Remembered</div>
+              </div>
+              <div className="summary-stat">
+                <div className="s-num s-wrong">{stats.wrong}</div>
+                <div className="s-label">Again</div>
+              </div>
+            </div>
+          )}
+          <div className="summary-actions">
+            <button className="btn btn-primary" onClick={startSession}>Study Again</button>
+            <Link to={`/decks/${deckId}`} className="btn btn-ghost">Back to Deck</Link>
           </div>
-          <div className="summary-stat">
-            <div className="s-num s-wrong">{stats.total - stats.correct}</div>
-            <div className="s-label">Needs Review</div>
-          </div>
-        </div>
-        <div className="summary-actions">
-          <button className="btn btn-primary" onClick={startSession}>Study Again</button>
-          <Link to={`/decks/${deckId}`} className="btn btn-ghost">Back to Deck</Link>
         </div>
       </div>
-    </div>
-  );
+    );
+  }
+
+  // remaining = current card + queue
+  const remaining = queue.length + 1;
+  const reviewed = stats.total;
+  const progressPct = sessionTotal > 0
+    ? (reviewed / (reviewed + remaining)) * 100
+    : 0;
 
   return (
     <div className="study-page">
       <div className="study-header">
-        <Link to={`/decks/${deckId}`} className="back-link">← Back to Deck</Link>
+        <Link to={`/decks/${deckId}`} className="back-link">← Back</Link>
         <div className="progress-indicator">
-          {index + 1} / {cards.length}
+          {remaining} remaining · {reviewed} done
         </div>
       </div>
 
       <div className="progress-bar-track">
-        <div className="progress-bar-fill" style={{ width: `${((index) / cards.length) * 100}%` }} />
+        <div className="progress-bar-fill" style={{ width: `${progressPct}%` }} />
       </div>
 
       {error && <div className="study-error">{error}</div>}
@@ -68,15 +105,16 @@ export function StudyPage() {
           hint={currentCard?.hint}
           imageUrl={currentCard?.image_url}
           isFlipped={flipped}
+          onFlip={flip}
         />
 
         <div className="study-controls">
           {!flipped ? (
             <button className="btn btn-primary btn-lg" onClick={flip}>
-              Show Answer
+              Show Answer <span className="shortcut-hint">Space</span>
             </button>
           ) : (
-            <RatingBar onRate={submitRating} />
+            <RatingBar onRate={submitRating} card={currentCard} settings={settings} />
           )}
         </div>
       </div>

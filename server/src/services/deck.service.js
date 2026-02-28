@@ -89,6 +89,47 @@ export function deleteDeck(id) {
   if (result.changes === 0) throw new AppError('Deck not found', 404);
 }
 
+const VALID_UNITS = new Set(['days', 'hours', 'minutes']);
+
+export function updateDeckSettings(id, { again_days, again_unit, hard_days, hard_unit, good_days, good_unit, easy_days, easy_unit, max_interval_days }) {
+  const db = getDb();
+  const deck = db.prepare('SELECT id FROM decks WHERE id = ?').get(id);
+  if (!deck) throw new AppError('Deck not found', 404);
+
+  const ag   = parseInt(again_days, 10) || 1;
+  const agU  = VALID_UNITS.has(again_unit) ? again_unit : 'days';
+  const mx   = parseInt(max_interval_days, 10) || 365;
+  const hd   = hard_days != null && hard_days !== '' ? parseInt(hard_days, 10) : null;
+  const hdU  = VALID_UNITS.has(hard_unit) ? hard_unit : 'days';
+  const gd   = good_days != null && good_days !== '' ? parseInt(good_days, 10) : null;
+  const gdU  = VALID_UNITS.has(good_unit) ? good_unit : 'days';
+  const ed   = easy_days != null && easy_days !== '' ? parseInt(easy_days, 10) : null;
+  const edU  = VALID_UNITS.has(easy_unit) ? easy_unit : 'days';
+
+  if (ag < 1)  throw new AppError('again_days must be at least 1', 400);
+  if (mx < 1)  throw new AppError('max_interval_days must be at least 1', 400);
+  if (hd != null && hd < 1) throw new AppError('hard_days must be at least 1', 400);
+  if (gd != null && gd < 1) throw new AppError('good_days must be at least 1', 400);
+  if (ed != null && ed < 1) throw new AppError('easy_days must be at least 1', 400);
+
+  db.prepare(`
+    UPDATE decks SET
+      again_days        = ?,
+      again_unit        = ?,
+      hard_days         = ?,
+      hard_unit         = ?,
+      good_days         = ?,
+      good_unit         = ?,
+      easy_days         = ?,
+      easy_unit         = ?,
+      max_interval_days = ?,
+      updated_at        = strftime('%Y-%m-%dT%H:%M:%SZ','now')
+    WHERE id = ?
+  `).run(ag, agU, hd, hdU, gd, gdU, ed, edU, mx, id);
+
+  return getDeck(id);
+}
+
 export function cloneDeck(id, userId) {
   const db = getDb();
   const original = db.prepare('SELECT * FROM decks WHERE id = ?').get(id);

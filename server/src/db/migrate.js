@@ -25,6 +25,17 @@ export function runMigration(db) {
   // Image URL on cards (added in v2)
   addColumnIfMissing(db, 'cards', 'image_url', 'TEXT');
 
+  // Study interval settings on decks (added in v3)
+  addColumnIfMissing(db, 'decks', 'again_days',        'INTEGER NOT NULL DEFAULT 1');
+  addColumnIfMissing(db, 'decks', 'again_unit',        "TEXT NOT NULL DEFAULT 'days'");
+  addColumnIfMissing(db, 'decks', 'hard_days',         'INTEGER');
+  addColumnIfMissing(db, 'decks', 'hard_unit',         "TEXT NOT NULL DEFAULT 'days'");
+  addColumnIfMissing(db, 'decks', 'good_days',         'INTEGER');
+  addColumnIfMissing(db, 'decks', 'good_unit',         "TEXT NOT NULL DEFAULT 'days'");
+  addColumnIfMissing(db, 'decks', 'easy_days',         'INTEGER');
+  addColumnIfMissing(db, 'decks', 'easy_unit',         "TEXT NOT NULL DEFAULT 'days'");
+  addColumnIfMissing(db, 'decks', 'max_interval_days', 'INTEGER NOT NULL DEFAULT 365');
+
   const adminExists = db.prepare(
     "SELECT 1 FROM users WHERE role = 'admin' LIMIT 1"
   ).get();

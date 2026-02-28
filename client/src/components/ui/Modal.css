@@ -37,3 +37,14 @@
 .modal-close:hover { color: var(--text); }
 
 .modal-body { padding: 1.5rem; }
+
+/* ── Tablet ── */
+@media (max-width: 1024px) {
+  .modal { max-width: 480px; }
+}
+
+/* ── Mobile ── */
+@media (max-width: 480px) {
+  .modal-overlay { align-items: flex-end; padding: 0; }
+  .modal { border-radius: 16px 16px 0 0; max-width: 100%; }
+}

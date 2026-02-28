@@ -30,3 +30,15 @@
 .due-front { flex: 1; color: var(--text2); }
 .due-date { color: var(--text2); white-space: nowrap; flex-shrink: 0; }
 .due-more { text-align: center; color: var(--text2); font-size: 0.85rem; padding: 0.5rem; }
+
+/* ── Tablet ── */
+@media (max-width: 1024px) {
+  .streak-card { flex: 1 1 calc(50% - 0.5rem); }
+}
+
+/* ── Mobile ── */
+@media (max-width: 600px) {
+  .due-item { flex-wrap: wrap; gap: 0.35rem; }
+  .due-deck { min-width: auto; width: 100%; }
+  .due-date { display: none; }
+}
